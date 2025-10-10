@@ -18,10 +18,14 @@
 
     <script>
         let changescheme = document.querySelector('#primaryhtml');
-        if (window.matchMedia('(prefers-color-scheme: dark)').media === 'not all') {
-            changescheme.setAttribute('data-theme', 'light');
+        if (window.matchMedia) {
+            if(window.matchMedia('(prefers-color-scheme: dark)').matches){
+                changescheme.setAttribute('data-theme', 'dark');
+            } else {
+                changescheme.setAttribute('data-theme', 'light');
+            }
         } else {
-            changescheme.setAttribute('data-theme', 'dark');
+            changescheme.setAttribute('data-theme', 'light');
         }
     </script>
 
@@ -34,11 +38,11 @@
         <form>
             <div role="group">
                 <input type="tel" id="hydvalueid" name="hydvalue" placeholder="enter value" inputmode="numeric" pattern="\d*" style="width: 75%;"></input>
-                <input type="text" placeholder="mm" disabled style="width: 25%; text-align: center;"></input>
+                <input type="text" placeholder="mm" readonly style="width: 25%; text-align: center;"></input>
             </div>
             <div role="group">
-                <input type="text" id="hydresultid" name="hydresult" placeholder="result" disabled style="width: 75%;"></input>
-                <input type="text" placeholder="ml" disabled style="width: 25%; text-align: center;"></input>
+                <input type="text" id="hydresultid" name="hydresult" placeholder="result" readonly style="width: 75%;"></input>
+                <input type="text" placeholder="ml" readonly style="width: 25%; text-align: center;"></input>
             </div>
             <div role="group">
                 <input type="button" onclick="myFunction()" value="calc" style="width: 75%;"></input>
@@ -57,7 +61,6 @@
                 val2 = val*0.1;
                 valres = 0.365*val2*val2*val2 - 4.529*val2*val2 + 159.723*val2 - 88.377;
                 document.getElementById('hydresultid').value = valres.toFixed(1);
-                //document.getElementById('hydvalueid').value += ' mm';
             }
         } else {
             document.getElementById('hydresultid').value = 'no value';
