@@ -1,79 +1,12 @@
 <!DOCTYPE html>
-<html>
+<html id="primaryhtml" data-theme="light">
 <head>
+    <title>RADCALC</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--<meta name="color-scheme" content="light dark">-->
 
-    <style type="text/css">
-        #feedback-form {
-        width: 280px;
-        margin: 0 auto;
-        background-color: #fcfcfc;
-        padding: 20px 50px 40px;
-        box-shadow: 1px 4px 10px 1px #aaa;
-        font-family: sans-serif;
-        transform: scale(2);
-        position: relative;
-        top: 250px;
-        }
-
-        #feedback-form * {
-            box-sizing: border-box;
-        }
-
-        #feedback-form h2{
-        text-align: center;
-        margin-bottom: 30px;
-        }
-
-        #feedback-form input {
-        margin-bottom: 15px;
-        }
-
-        #feedback-form input[type=text] {
-        display: block;
-        height: 32px;
-        padding: 6px 16px;
-        width: 100%;
-        border: none;
-        background-color: #f3f3f3;
-        }
-
-        #feedback-form label {
-        color: #777;
-        font-size: 0.8em;
-        }
-
-        #feedback-form input[type=checkbox] {
-        float: left;
-        }
-
-        #feedback-form input:not(:checked) + #feedback-phone {
-        height: 0;
-        padding-top: 0;
-        padding-bottom: 0;
-        }
-
-        #feedback-form #feedback-phone {
-        transition: .3s;
-        }
-
-        #feedback-form button[type=submit] {
-        display: block;
-        margin: 20px auto 0;
-        width: 150px;
-        height: 40px;
-        border-radius: 25px;
-        border: none;
-        color: #eee;
-        font-weight: 700;
-        box-shadow: 1px 4px 10px 1px #aaa;
-        
-        background: #207cca; /* Old browsers */
-        background: -moz-linear-gradient(left, #207cca 0%, #9f58a3 100%); /* FF3.6-15 */
-        background: -webkit-linear-gradient(left, #207cca 0%,#9f58a3 100%); /* Chrome10-25,Safari5.1-6 */
-        background: linear-gradient(to right, #207cca 0%,#9f58a3 100%); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
-        filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#207cca', endColorstr='#9f58a3',GradientType=1 ); /* IE6-9 */
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
     <script type="text/javascript">
         (function(c,l,a,r,i,t,y){
@@ -83,19 +16,36 @@
         })(window, document, "clarity", "script", "tnzed7g63t");
     </script>
 
+    <script>
+        let changescheme = document.querySelector('#primaryhtml');
+        if (window.matchMedia('(prefers-color-scheme: dark)').media === 'not all') {
+            changescheme.setAttribute('data-theme', 'light');
+        } else {
+            changescheme.setAttribute('data-theme', 'dark');
+        }
+    </script>
+
 </head>
 
 <body>
-    <div id="feedback-form">
-    <h2 class="header">RADCALC<br>hydrothorax volume (mm)</h2>
-    <div>
-        <div>
-        <input type="text" id="hydvalueid" name="hydvalue" placeholder="enter value (mm)" inputmode="numeric" pattern="\d*"></input>
-        <input type="text" id="hydresultid" name="hydresult" placeholder="result" disabled></input>
-        <button type="submit" onclick="myFunction()">calc</button>
-        </div>
-    </div>
-    </div>
+    <main class="container" style="text-align: center;">
+        <h2>RADCALC</h2>
+        <h3>hydrothorax volume</h3>
+        <form>
+            <div role="group">
+                <input type="tel" id="hydvalueid" name="hydvalue" placeholder="enter value" inputmode="numeric" pattern="\d*" style="width: 75%;"></input>
+                <input type="text" placeholder="mm" disabled style="width: 25%; text-align: center;"></input>
+            </div>
+            <div role="group">
+                <input type="text" id="hydresultid" name="hydresult" placeholder="result" disabled style="width: 75%;"></input>
+                <input type="text" placeholder="ml" disabled style="width: 25%; text-align: center;"></input>
+            </div>
+            <div role="group">
+                <input type="button" onclick="myFunction()" value="calc" style="width: 75%;"></input>
+                <input type="reset" class="secondary" value="reset" style="width: 25%;"></input>
+            </div>
+        </form>
+    </main>
 
     <script>
     function myFunction(){
@@ -106,7 +56,7 @@
             } else {
                 val2 = val*0.1;
                 valres = 0.365*val2*val2*val2 - 4.529*val2*val2 + 159.723*val2 - 88.377;
-                document.getElementById('hydresultid').value = valres.toFixed(1) + ' ml';
+                document.getElementById('hydresultid').value = valres.toFixed(1);
                 //document.getElementById('hydvalueid').value += ' mm';
             }
         } else {
