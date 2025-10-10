@@ -38,11 +38,11 @@
         <form>
             <div role="group">
                 <input type="tel" id="hydvalueid" name="hydvalue" placeholder="enter value" inputmode="numeric" pattern="\d*" style="width: 75%;"></input>
-                <input type="text" placeholder="mm" readonly style="width: 25%; text-align: center;"></input>
+                <input type="text" placeholder="mm" style="width: 25%; text-align: center;" aria-label="Disabled input" disabled></input>
             </div>
             <div role="group">
-                <input type="text" id="hydresultid" name="hydresult" placeholder="result" readonly style="width: 75%;"></input>
-                <input type="text" placeholder="ml" readonly style="width: 25%; text-align: center;"></input>
+                <input type="text" id="hydresultid" name="hydresult" placeholder="result" style="width: 75%;" aria-label="Read-only input" readonly></input>
+                <input type="text" placeholder="ml" style="width: 25%; text-align: center;" aria-label="Disabled input" disabled></input>
             </div>
             <div role="group">
                 <input type="button" onclick="myFunction()" value="calc" style="width: 75%;"></input>
@@ -72,3 +72,4 @@
 
 </body>
 </html
+
